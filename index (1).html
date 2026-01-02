@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRUIST BANK — Online Banking</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #5b2d8b;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 0;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 550px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      padding: 32px 40px;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      color: #4b1f84;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #555;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #cfd4da;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #4b1f84;
+      box-shadow: 0 0 0 3px rgba(75,31,132,0.15);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 24px;
+      background: #4b1f84;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #3d176a;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .links a {
+      font-size: 13px;
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #ff6b6b;
+    }
+
+    .top-menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .top-menu .left {
+      text-align: left;
+    }
+
+    .top-menu .center {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    .top-menu .right {
+      text-align: right;
+    }
+
+    .top-menu span {
+      font-weight: bold;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    .top-menu button {
+      background: #ffffff;
+      color: #4b1f84;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-left: 8px;
+      transition: background 0.2s;
+    }
+
+    .top-menu button:hover {
+      background: #e0e0e0;
+    }
+
+    .account-info {
+      border-top: 1px solid #e0e0e0;
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    .account-info h3 {
+      color: #4b1f84;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .account-info p {
+      margin: 6px 0;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .account-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .account-actions button {
+      width: 48%;
+      background: #4b1f84;
+      padding: 12px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .account-actions button:hover {
+      background: #3d176a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="loginCard">
+    <div class="brand">TRUIST BANK</div>
+    <div class="subtitle">Online Banking Sign In</div>
+
+    <label for="user">User ID</label>
+    <input type="text" id="user" placeholder="Enter your user ID" />
+
+    <label for="pass">Password</label>
+    <input type="password" id="pass" placeholder="••••••••" />
+
+    <button onclick="login()">Sign In</button>
+
+    <div class="links">
+      <a href="#">Forgot User ID?</a> |
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function login() {
+      const u = document.getElementById('user').value;
+      const p = document.getElementById('pass').value;
+      const msg = document.getElementById('message');
+      const card = document.getElementById('loginCard');
+
+      if (u === '542763778' && p === 'jones#11') {
+        const accountNumber = '542763778';
+        const accountName = 'Willy Jones';
+
+        card.innerHTML = `
+          <div class="top-menu">
+            <div class="left">
+              <button onclick="showSettings()">Account Settings</button>
+            </div>
+            <div class="center">
+              <span>TRUIST BANK</span>
+            </div>
+            <div class="right">
+              <button onclick="logout()">Log Out</button>
+            </div>
+          </div>
+          <div class="account-info" id="accountInfo">
+            <h3>Account Overview</h3>
+            <p><strong>Account Number:</strong> ${accountNumber}</p>
+            <p><strong>Account Name:</strong> ${accountName}</p>
+            <p><strong>Account Type:</strong> Checking</p>
+            <p><strong>Balance:</strong> $105,775.62</p>
+            <p><strong>Last Login:</strong> 2026-01-02 09:15 AM</p>
+          </div>
+          <div class="account-actions">
+            <button onclick="alert('Funds Transfer feature coming soon!')">Transfer</button>
+            <button onclick="alert('View Statements feature coming soon!')">Statements</button>
+          </div>
+        `;
+      } else {
+        msg.textContent = 'Invalid User ID or Password';
+      }
+    }
+
+    function logout() {
+      location.reload();
+    }
+
+    function showSettings() {
+      const info = document.getElementById('accountInfo');
+      info.innerHTML = `
+        <h3>Account Settings</h3>
+        <p><strong>Full Name:</strong> Willy Jones</p>
+        <p><strong>Email:</strong> willy.jones@example.com</p>
+        <p><strong>Phone:</strong> +1 555-123-4567</p>
+        <p><strong>Security Questions:</strong> Set</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
